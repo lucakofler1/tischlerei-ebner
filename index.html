@@ -15,16 +15,22 @@
 <body>
 <a class="skip" href="#projekte">Zu den Projekten</a>
 <div class="hero">
-  <nav aria-label="Hauptmenü"><a class="marke" href="#">Tischlerei Ebner</a><div><a href="#projekte">Projekte</a><a href="#leistungen">Leistungen</a><a href="#kontakt">Kontakt</a></div></nav>
+  <nav aria-label="Hauptmenü"><a class="marke" href="#">Tischlerei Ebner</a><div><a href="#rundgang">Rundgang</a><a href="#projekte">Projekte</a><a href="#leistungen">Leistungen</a><a href="#kontakt">Kontakt</a></div></nav>
   <div class="hero-bild"><img src="img/17.webp" srcset="img/17-s.webp 640w, img/17.webp 1151w" sizes="(max-width:760px) 100vw, 60vw" width="1151" height="1440" alt="Eichentreppe mit Licht unter jeder Stufe" fetchpriority="high"></div>
   <div class="hero-text">
     <img class="logo" src="img/logo.png" width="520" height="520" alt="Logo der Tischlerei Ebner, seit 2021">
     <h1>Holz, das genau passt.</h1>
     <p>Küchen, Treppen und Möbel nach Maß von Christopher Ebner.</p>
-    <a class="knopf" href="#projekte">Projekte ansehen</a>
+    <p class="knoepfe"><a class="knopf" href="#rundgang">Rundgang starten</a><a class="text" href="#projekte">Projekte ansehen</a></p>
   </div>
 </div>
 <main>
+<section id="rundgang" aria-label="3D-Rundgang"><div class="buehne"><canvas tabindex="-1" aria-label="3D-Rundgang durch ein Haus mit den Arbeiten der Tischlerei Ebner"></canvas>
+<div class="lade"><p>Rundgang wird geladen</p><b><i></i></b></div>
+<div class="schild" aria-live="polite"></div>
+<div class="leiste"><div class="raeume" role="group" aria-label="Raum wählen"><button type="button">Garderobe</button><button type="button">Küche</button><button type="button">Landhausküche</button><button type="button">Bad</button><button type="button">Kinderzimmer</button><button type="button">Eichenstiege</button></div><button type="button" class="auto">Automatisch gehen</button><a class="weiter" href="#projekte">Überspringen</a></div>
+<p class="hinweis">Scrollen zum Gehen, ziehen zum Umschauen</p></div></section>
+<script type="application/json" id="raeume">[{"name": "Garderobe", "typ": "Sonnweg", "halt": 0, "text": "Hohe Kästen, offene Ablagen und Akustikpaneele. Der Spiegel leuchtet von hinten.", "foto": "So sieht das Projekt in echt aus. Tippe auf ein Foto."}, {"name": "Küche", "typ": "Keltenweg", "halt": 3, "text": "Eiche und helle Fronten, in der Mitte die Kochinsel mit Steinplatte.", "foto": "Das Original aus dem Projekt Keltenweg."}, {"name": "Landhausküche", "typ": "Hamoosau", "halt": 6, "text": "Rahmenfronten, Muschelgriffe und ein Balken aus Altholz.", "foto": "Das Original aus dem Projekt Hamoosau."}, {"name": "Bad", "typ": "Wöhrlehenstraße", "halt": 9, "text": "Schwebender Unterschrank, Waschtisch aus Stein, Licht rund um den Spiegel.", "foto": "Das Original aus dem Projekt Wöhrlehenstraße."}, {"name": "Kinderzimmer", "typ": "Pillsteinweg", "halt": 12, "text": "Podest mit Stufen und Lamellen, daneben die bunten Bücherleisten.", "foto": "Das Original aus dem Projekt Pillsteinweg."}, {"name": "Eichenstiege", "typ": "Treppe mit Licht", "halt": 15, "text": "Eichenstufen mit Licht unter jeder Kante.", "foto": "Die beleuchtete Treppe im Original."}, {"name": "Holztreppe", "typ": "Liefering", "halt": 15, "text": "Gewendelte Treppe aus Asteiche.", "foto": "Gewendelte Treppe aus Asteiche, Projekt Liefering."}, {"name": "Und dein Projekt?", "typ": "Tischlerei Ebner", "halt": 19, "text": "Erzähl uns, was du vorhast.", "foto": ""}]</script>
 <section id="projekte" aria-labelledby="hp"><h2 id="hp">Gebaut und eingebaut.</h2>
 <article class="projekt" id="keltenweg">
   <header><h3>Keltenweg <span>Küche</span></h3><div class="info"><p>Helle Fronten, dazwischen Oberschränke aus Eiche. Die Kochinsel trägt eine dunkle Steinplatte und hat an der Stirnseite offene Fächer.</p><p class="mat">Eichenholz, Steinarbeitsplatte, 2026</p></div></header>
@@ -61,4 +67,5 @@
 <footer><img src="img/logo.png" width="520" height="520" alt="" loading="lazy"><p>Tischlerei Ebner, Christopher Ebner. Seit 2021.</p><p>Website von Luca Kofler</p></footer>
 <dialog id="lb" aria-label="Foto"><img alt=""><p></p><button type="button" class="zu" aria-label="Schließen">&#10005;</button><button type="button" class="vor" aria-label="Vorheriges Foto">&#8592;</button><button type="button" class="nach" aria-label="Nächstes Foto">&#8594;</button></dialog>
 <script src="script.js"></script>
+<script type="module" src="tour/tour.js"></script>
 </body></html>

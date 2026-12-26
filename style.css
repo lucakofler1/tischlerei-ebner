@@ -51,8 +51,8 @@ h3 span{display:block;color:var(--eiche)}
 #kontakt{padding-left:0;padding-right:0}
 .kontakt{background:var(--schwarz);color:#fff;padding:clamp(72px,10vw,150px) var(--rand)}
 .kontakt p{font-size:clamp(19px,1.6vw,23px);line-height:1.45;max-width:30em;margin:22px 0 32px;color:#d6dadd}
-.kontakt .knoepfe{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin:0;font-size:17px}
-.kontakt .text{padding:12px 0;color:#fff;text-underline-offset:5px}
+.hero-text .knoepfe,.kontakt .knoepfe{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin:0;font-size:17px}
+.knoepfe .text{padding:12px 0;color:#fff;text-underline-offset:5px}
 footer{background:var(--schwarz);color:#aeb4b9;border-top:1px solid #30363a;padding:28px var(--rand) 36px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-size:15px}
 footer img{width:64px;filter:invert(1)}
 footer p:last-child{margin-left:auto}
@@ -62,6 +62,30 @@ dialog img{width:100%;height:100%;object-fit:contain;padding:64px 16px 76px}
 dialog p{position:absolute;left:20px;right:130px;bottom:22px;font-size:15px;line-height:1.35;color:#d6dadd}
 dialog button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:#2a2f33;color:#fff;font-size:20px;cursor:pointer}
 .zu{top:10px;right:14px}.vor{bottom:16px;right:70px}.nach{bottom:16px;right:14px}
+
+#rundgang{padding:0;height:1150vh;background:#0c0f11;color:#fff}
+#rundgang.aus{display:none}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.buehne canvas{display:block;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity 1.2s;cursor:grab}
+.da canvas{opacity:1}
+.buehne::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(9,11,13,.8));pointer-events:none}
+.lade{position:absolute;inset:0;display:grid;place-content:center;gap:16px;text-align:center;color:#d6dadd}
+.lade b{display:block;width:200px;height:3px;background:#30363a}.lade i{display:block;height:100%;background:#e0a263;transform:scaleX(0);transform-origin:0;transition:transform .3s}
+.da .lade{display:none}
+.schild{position:absolute;z-index:2;left:var(--rand);bottom:104px;max-width:min(30em,calc(100% - 2*var(--rand)));transition:opacity .25s,transform .25s;pointer-events:none}
+.schild.weg{opacity:0;transform:translateY(8px)}
+.schild h3{font-size:clamp(34px,4.4vw,64px)}.schild h3 span{color:#eab37a;font-size:.55em;letter-spacing:-.01em;margin-top:6px}
+.schild p{margin-top:10px;font-size:clamp(17px,1.4vw,20px);color:#e4e7e9}
+.schild .knopf{pointer-events:auto;margin-top:18px}
+.leiste{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:max(26px,env(safe-area-inset-bottom));display:flex;gap:8px 20px;align-items:center}
+.raeume{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-right:auto}.raeume::-webkit-scrollbar{display:none}
+.leiste button,.leiste a{font:inherit;font-size:16px;color:#e4e7e9;background:none;border:0;padding:11px 14px;border-radius:99px;white-space:nowrap;cursor:pointer;text-decoration:none}
+.leiste button:hover,.leiste a:hover{background:rgba(255,255,255,.14)}
+.leiste button[aria-current]{background:#fff;color:var(--schwarz)}
+.leiste .auto{background:rgba(255,255,255,.16)}
+.leiste button:focus-visible{outline-offset:-3px}
+.hinweis{position:absolute;z-index:2;right:var(--rand);top:22px;color:#e4e7e9;font-size:15px;background:rgba(12,15,17,.55);padding:7px 14px;border-radius:99px}
+.lade~*{visibility:hidden}.da .lade~*{visibility:visible}
 
 @media (hover:hover){.shot:hover img{transform:scale(1.03)}}
 @media (max-width:760px){
@@ -78,5 +102,9 @@ dialog button{position:absolute;width:48px;height:48px;border:0;border-radius:50
   .shot{flex:0 0 80%;scroll-snap-align:start}
   .shots.land .shot{flex-basis:90%}
   footer p:last-child{margin-left:0}
+  nav div{gap:15px}
+  .schild{bottom:148px}
+  .leiste{flex-wrap:wrap;justify-content:space-between;gap:6px;bottom:max(18px,env(safe-area-inset-bottom))}
+  .raeume{flex:0 0 calc(100% + 2*var(--rand));margin:0 calc(-1*var(--rand));padding:0 var(--rand)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
