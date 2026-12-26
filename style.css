@@ -64,12 +64,17 @@ dialog button{position:absolute;width:48px;height:48px;border:0;border-radius:50
 .zu{top:10px;right:14px}.vor{bottom:16px;right:70px}.nach{bottom:16px;right:14px}
 
 #rundgang{padding:0;height:1150vh;background:#0c0f11;color:#fff}
-#rundgang.aus{display:none}
-.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#rundgang.aus{height:auto}
+.ohne{display:none}
+.aus .buehne>*{display:none}
+.aus .buehne{position:relative}
+#rundgang.aus .ohne{display:block;visibility:visible;position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:48px;max-width:32em}
+.ohne h3{font-size:clamp(34px,4.4vw,64px)}.ohne p{margin:12px 0 20px}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:url(tour/vorschau.webp) center/cover}
 .buehne canvas{display:block;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity 1.2s;cursor:grab}
 .da canvas{opacity:1}
 .buehne::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(9,11,13,.8));pointer-events:none}
-.lade{position:absolute;inset:0;display:grid;place-content:center;gap:16px;text-align:center;color:#d6dadd}
+.lade{position:absolute;inset:0;background:rgba(12,15,17,.6);display:grid;place-content:center;gap:16px;text-align:center;color:#d6dadd}
 .lade b{display:block;width:200px;height:3px;background:#30363a}.lade i{display:block;height:100%;background:#e0a263;transform:scaleX(0);transform-origin:0;transition:transform .3s}
 .da .lade{display:none}
 .schild{position:absolute;z-index:2;left:var(--rand);bottom:104px;max-width:min(30em,calc(100% - 2*var(--rand)));transition:opacity .25s,transform .25s;pointer-events:none}
